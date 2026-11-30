@@ -1,0 +1,120 @@
+METADATA {
+    id: task-305
+    name: Car makers
+    color: col-book-cars
+    info: list models from makers of the same country as the Golf maker
+    keywords: SELECT, FROM, JOIN, SELF JOIN, SUBQUERY, WHERE, ORDER BY
+    level: 3
+}
+
+DESCRIPTION {
+    Which models are made by car makers from the same country as the maker of the "Golf"? List the model and its maker, ordered by model.
+}
+
+ANSWER {
+    SELECT m.Model, c2.Maker FROM car_makers c1 JOIN car_makers c2 ON c1.Country = c2.Country JOIN model_list m ON m.Maker = c2.Id WHERE c1.Id = (SELECT Maker FROM model_list WHERE Model = 'Golf') ORDER BY m.Model;
+}
+
+TEST {
+    TABLE {
+        car_makers
+        Id|Maker|FullName|Country
+        1|Volkswagen|Volkswagen Group|1
+        2|BMW|Bayerische Motoren Werke AG|1
+        3|Mercedes|Mercedes-Benz AG|1
+        4|Peugeot|Peugeot S.A.|2
+        5|Citroën|Citroën S.A.|2
+        7|Fiat|Fiat S.p.A.|3
+        8|Ferrari|Ferrari S.p.A.|3
+        9|Alfa Romeo|Alfa Romeo Automobiles S.p.A.|3
+        10|SEAT|SEAT S.A.|4
+        11|Honda|Honda Motor Co., Ltd.|6
+        12|Toyota|Toyota Motor Corporation|6
+    }
+
+    TABLE {
+        model_list
+        ModelId|Maker|Model
+        1|1|Golf
+        2|1|Passat
+        3|2|X5
+        4|2|X3
+        5|3|C-Class
+        6|3|E-Class
+        7|3|S-Class
+        8|3|GLA
+        9|4|208
+        10|4|308
+        11|7|500
+        12|1|Tiguan
+        13|11|Civic
+        14|12|Corolla
+    }
+
+    TABLE {
+        countries
+        CountryId|CountryName|Continent
+        1|Germany|1
+        2|France|1
+        3|Italy|1
+        4|Spain|1
+        6|Japan|2
+    }
+
+    RESULT {
+        C-Class|Mercedes
+        E-Class|Mercedes
+        GLA|Mercedes
+        Golf|Volkswagen
+        Passat|Volkswagen
+        S-Class|Mercedes
+        Tiguan|Volkswagen
+        X3|BMW
+        X5|BMW
+    }
+}
+
+TEST {
+    TABLE {
+        car_makers
+        Id|Maker|FullName|Country
+        1|Volkswagen|Volkswagen Group|3
+        2|BMW|Bayerische Motoren Werke AG|3
+        3|Mercedes|Mercedes-Benz AG|3
+        4|Peugeot|Peugeot S.A.|2
+        7|Fiat|Fiat S.p.A.|1
+        8|Ferrari|Ferrari S.p.A.|1
+        11|Honda|Honda Motor Co., Ltd.|6
+    }
+
+    TABLE {
+        model_list
+        ModelId|Maker|Model
+        1|1|Golf
+        2|1|Polo
+        3|2|M3
+        4|7|Panda
+        5|8|Roma
+        6|3|A-Class
+        7|11|Civic
+        8|4|2008
+        9|2|X1
+    }
+
+    TABLE {
+        countries
+        CountryId|CountryName|Continent
+        1|Italy|1
+        2|France|1
+        3|Germany|1
+        6|Japan|2
+    }
+
+    RESULT {
+        A-Class|Mercedes
+        Golf|Volkswagen
+        M3|BMW
+        Polo|Volkswagen
+        X1|BMW
+    }
+}
